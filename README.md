@@ -1,4 +1,4 @@
-# JobRadar: Application Assistant
+# Application Assistant (AI Job Search Automation Pipeline)
 
 **From a LinkedIn search to a ranked shortlist and tailored cover letters in your inbox, in one workflow.**
 
