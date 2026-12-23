@@ -4,7 +4,7 @@
 
 `n8n` · `Python` · `FastAPI` · `Groq` · `Tavily` · `Apify` · `LangGraph` · `Docker`
 
-Job hunting means reading dozens of descriptions to find the few worth applying to. JobRadar does the first pass: it collects new listings, scores each against your CV, researches the companies that match well and drafts a cover letter for each one.
+Job hunting means reading dozens of descriptions to find the few worth applying to. Application Assistant does the first pass: it collects new listings, scores each against your CV, researches the companies that match well and drafts a cover letter for each one.
 
 ## The workflow
 
