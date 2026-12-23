@@ -6,11 +6,15 @@
 
 Job hunting means reading dozens of descriptions to find the few worth applying to. JobRadar does the first pass: it collects new listings, scores each against your CV, researches the companies that match well and drafts a cover letter for each one.
 
+## The workflow
+
+![The job track workflow in n8n](docs/n8n-workflow.png)
+
 ## How it works
 
 ```mermaid
 flowchart TD
-    A[Run workflow in n8n] --> B[Apify: LinkedIn jobs from the past 24 hours]
+    A[Run workflow in n8n] --> B[Apify: Easy Apply LinkedIn jobs from the past 24 hours]
     B --> C[Drop jobs already seen]
     C --> D[Score each job against the CV]
     D --> E{Score above 6?}

@@ -21,7 +21,7 @@
           "mode": "list",
           "cachedResultName": "Linkedin Jobs Scraper (worldunboxer/rapid-linkedin-scraper)"
         },
-        "customBody": "{\n    \"early_applicant_only\": false,\n    \"easy_apply\": true,\n    \"include_contact_details\": false,\n    \"include_full_company_details\": false,\n    \"include_job_details\": true,\n    \"jobs_entries\": 50,\n    \"location\": \"India\",\n    \"posted_within\": \"Past 24 hours\",\n    \"search_urls\": [\n        \"https://www.linkedin.com/jobs/search-results/?keywords=%28Data%20Scientist%29%20OR%20%28Machine%20Learning%20Engineer%29%20OR%20%28AI%20Engineer%29&geoId=102713980&f_TPR=r86400\"\n    ]\n}",
+        "customBody": "{\n    \"early_applicant_only\": false,\n    \"easy_apply\": true,\n    \"include_contact_details\": false,\n    \"include_full_company_details\": false,\n    \"include_job_details\": true,\n    \"jobs_entries\": 50,\n    \"location\": \"India\",\n    \"posted_within\": \"Past 24 hours\",\n    \"jobs_titles\": [\n        \"Data Scientist\",\n        \"Machine Learning Engineer\",\n        \"AI Engineer\"\n    ]\n}",
         "timeout": {},
         "maxTotalChargeUsd": {}
       },
