@@ -2,10 +2,14 @@ langgraph
 langchain
 langchain-groq
 langchain-community
+groq
 tavily-python
 python-dotenv
+pydantic
 beautifulsoup4
 requests
 pypdf2
-tavily-python
+fpdf2
+fastapi
+uvicorn
 streamlit

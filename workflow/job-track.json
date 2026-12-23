@@ -1,0 +1,494 @@
+{
+  "name": "job track",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "2b3f69b3-253b-4250-8bfe-16fe35381949",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "Run actor and get dataset",
+        "actorId": {
+          "__rl": true,
+          "value": "JkfTWxtpgfvcRQn3p",
+          "mode": "list",
+          "cachedResultName": "Linkedin Jobs Scraper (worldunboxer/rapid-linkedin-scraper)"
+        },
+        "customBody": "{\n    \"early_applicant_only\": false,\n    \"easy_apply\": true,\n    \"include_contact_details\": false,\n    \"include_full_company_details\": false,\n    \"include_job_details\": true,\n    \"jobs_entries\": 50,\n    \"location\": \"India\",\n    \"posted_within\": \"Past 24 hours\",\n    \"search_urls\": [\n        \"https://www.linkedin.com/jobs/search-results/?keywords=%28Data%20Scientist%29%20OR%20%28Machine%20Learning%20Engineer%29%20OR%20%28AI%20Engineer%29&geoId=102713980&f_TPR=r86400\"\n    ]\n}",
+        "timeout": {},
+        "maxTotalChargeUsd": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 2,
+      "position": [
+        32,
+        0
+      ],
+      "id": "6354e62e-76b8-4200-bb93-a973f0e45e01",
+      "name": "Run an Actor and get dataset"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1791c55-5908-4dda-a96b-d12179dd4ff5",
+              "name": "job_url",
+              "value": "={{ $json.job_url }}",
+              "type": "string"
+            },
+            {
+              "id": "8108f3b8-5dfc-43bc-8ede-5c50a3c4a623",
+              "name": "search_keyword",
+              "value": "={{ $json.search_keyword }}",
+              "type": "string"
+            },
+            {
+              "id": "dae5a9fb-83f9-498f-b03c-c32a5b569b31",
+              "name": "job_title",
+              "value": "={{ $json.job_title }}",
+              "type": "string"
+            },
+            {
+              "id": "12c064d4-0511-4b2a-acd2-a5a6bc20771a",
+              "name": "company_name",
+              "value": "={{ $json.company_name }}",
+              "type": "string"
+            },
+            {
+              "id": "35342a1a-e9d4-431f-b0c7-910995b3ca7c",
+              "name": "company_url",
+              "value": "={{ $json.company_url }}",
+              "type": "string"
+            },
+            {
+              "id": "f7b797ac-b8dd-45bc-8486-ec4ce39a23d8",
+              "name": "location",
+              "value": "={{ $json.location }}",
+              "type": "string"
+            },
+            {
+              "id": "d9e1042a-4147-4921-8479-146e9f143b2a",
+              "name": "posted_date",
+              "value": "={{ $json.posted_date }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        0
+      ],
+      "id": "c707b0fa-8aba-4170-aa47-951f8321f7d4",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "fileName": "Job_Search_Results.xlsx",
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        96
+      ],
+      "id": "472af51f-b4d2-4563-8dda-80ad4bbb9603",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "fromEmail": "you@example.com",
+        "toEmail": "you@example.com",
+        "subject": "jobs today",
+        "html": "Hello,\n\nPlease find attached the latest job search results.\n\nRegards,\nJob Search Automation",
+        "options": {
+          "fileAttachments": "={{ $binary.letters ? 'data,letters' : 'data' }}"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2112,
+        96
+      ],
+      "id": "349494e2-e77d-4ed2-ad9a-1bfb98258cea",
+      "name": "Send an Email"
+    },
+    {
+      "parameters": {
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Previously_Received_Jobs"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "=job_title",
+              "keyValue": "={{ $json.job_title }}"
+            },
+            {
+              "keyName": "=company_name",
+              "keyValue": "={{ $json.company_name }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        32
+      ],
+      "id": "525ecc87-94b8-4d5e-94e4-799a07cef734",
+      "name": "If row does not exist"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Previously_Received_Jobs"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "job_title": "={{ $json.job_title }}",
+            "company_name": "={{ $json.company_name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "job_title",
+              "displayName": "job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "company_name",
+              "displayName": "company_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2528,
+        96
+      ],
+      "id": "1207795d-b58a-4924-9001-e190c8056176",
+      "name": "Insert row"
+    },
+    {
+      "id": "48188e70-9aaa-4144-8bdb-a44e1d88540d",
+      "name": "Score CV",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        656,
+        96
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8765/score",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ job_title: $json.job_title || '', company_name: $json.company_name || '', job_description: $('Run an Actor and get dataset').all().find(j => j.json.job_url === $json.job_url)?.json.job_description || '' }) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 25000
+            }
+          },
+          "timeout": 900000
+        }
+      },
+      "notes": "Calls the application-assistant scorer on this PC. Run start-scorer.bat first. One job every 25 s to stay within Groq limits.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "6d46a338-6a9a-4114-80e6-eb4bb743f07d",
+      "name": "Add Scores to Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Adds each score to its job and puts the best matches first.\nconst jobs = $('If row does not exist').all();\nconst rows = $input.all().map((item, i) => {\n  const s = item.json;\n  const scored = typeof s.match_score === 'number';\n  const list = (a, sep) => (a || []).join(sep);\n  return {\n    json: {\n      match_score: scored ? s.match_score : null,\n      ...jobs[i].json,\n      keyword_score: s.keyword_score ?? '',\n      matched_keywords: list(s.matched_keywords, ', '),\n      missing_keywords: list(s.missing_keywords, ', '),\n      experience_required: s.required_years ?? '',\n      experience_penalty: s.experience_penalty ?? '',\n      match_summary: scored ? s.summary : 'Not scored',\n      highlights: list(s.highlights, '; '),\n      gaps: list(s.gaps, '; '),\n    },\n    pairedItem: { item: i },\n  };\n});\nreturn rows.sort((a, b) => (b.json.match_score ?? -1) - (a.json.match_score ?? -1));"
+      }
+    },
+    {
+      "id": "49287223-0387-4214-bb0c-9c20f232dcba",
+      "name": "Build Letter Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Puts all jobs into one request, so letters are written one at a time.\nconst raw = $('Run an Actor and get dataset').all();\nconst jobs = $input.all().map(({ json: j }) => ({\n  job_url: j.job_url || '',\n  job_title: j.job_title || '',\n  company_name: j.company_name || '',\n  job_description: raw.find(r => r.json.job_url === j.job_url)?.json.job_description || '',\n  match_score: j.match_score,\n  matched_keywords: j.matched_keywords || '',\n}));\nreturn [{ json: { jobs } }];"
+      }
+    },
+    {
+      "id": "93cf2b30-d0e7-4cc5-96e5-8489176f9413",
+      "name": "Make Cover Letters",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1280,
+        96
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8765/cover-letters",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 3600000
+        }
+      },
+      "notes": "Researches companies and writes PDF letters for scores above 6. Saved in application-assistant/cover_letters.",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "06472cfd-a068-435c-af0c-2fcc0be5bc27",
+      "name": "Add Letters to Jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1488,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Adds the letter filename and company research to each row.\nconst letters = $input.first().json.jobs || [];\nreturn $('Add Scores to Jobs').all().map((item, i) => {\n  const l = letters.find(x => x.job_url === item.json.job_url) || {};\n  return {\n    json: {\n      ...item.json,\n      cover_letter_file: l.letter_file || '',\n      cover_letter_status: l.letter_status || 'Letter service unavailable',\n      company_summary: l.company_summary || '',\n      company_sources: l.company_sources || '',\n    },\n    pairedItem: { item: 0 },\n  };\n});"
+      }
+    },
+    {
+      "id": "aeec6ab3-e7f5-4624-b93c-9777a94ce663",
+      "name": "Attach Letters",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1904,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Adds the zip of cover letters next to the spreadsheet.\nconst zip = $('Make Cover Letters').first().json.zip_base64;\nconst binary = { ...$input.first().binary };\nif (zip) {\n  binary.letters = await this.helpers.prepareBinaryData(Buffer.from(zip, 'base64'), 'cover_letters.zip', 'application/zip');\n}\nreturn [{ json: {}, binary }];"
+      }
+    },
+    {
+      "id": "34401b1f-41fb-49f1-87b3-d1198e7e8f31",
+      "name": "Jobs to Mark Seen",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2320,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Only after the email is sent. Unscored jobs, and jobs whose letter was\n// skipped because of the Groq limit, are tried again next run.\nreturn $('Add Letters to Jobs').all()\n  .filter(i => i.json.match_score !== null && !String(i.json.cover_letter_status).startsWith('Letter skipped'))\n  .map(i => ({ json: { job_title: i.json.job_title, company_name: i.json.company_name } }));"
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor and get dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor and get dataset": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If row does not exist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Jobs to Mark Seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If row does not exist": {
+      "main": [
+        [
+          {
+            "node": "Score CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        []
+      ]
+    },
+    "Score CV": {
+      "main": [
+        [
+          {
+            "node": "Add Scores to Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Scores to Jobs": {
+      "main": [
+        [
+          {
+            "node": "Build Letter Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Letter Request": {
+      "main": [
+        [
+          {
+            "node": "Make Cover Letters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Cover Letters": {
+      "main": [
+        [
+          {
+            "node": "Add Letters to Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Letters to Jobs": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Attach Letters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach Letters": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jobs to Mark Seen": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

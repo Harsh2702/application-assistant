@@ -1,8 +1,11 @@
+# secrets and personal data
 .env
+cv.pdf
+cover_letters/
+reports/
+*.db
+
+# environment and caches
 venv/
 __pycache__/
 *.pyc
-chroma_db/
-*.db
-reports/
-cv.pdf
