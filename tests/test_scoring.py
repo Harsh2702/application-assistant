@@ -1,8 +1,11 @@
 """Offline tests: no API keys, network or CV needed."""
+import io
 import unittest
 from unittest import mock
 
-from app import letter, llm, scoring
+from openpyxl import load_workbook
+
+from app import letter, llm, scoring, sheet
 from app.keywords import find_skills, required_years
 
 CV = "Python SQL PyTorch Docker machine learning"
@@ -48,6 +51,15 @@ class LetterRules(unittest.TestCase):
 
     def test_accepts_clean_letter(self):
         self.assertEqual(letter.problems(["I am applying.", "I built a well-tested tool."], ""), [])
+
+
+class Spreadsheet(unittest.TestCase):
+    def test_links_are_clickable_and_text_is_not_a_formula(self):
+        data = sheet.make_xlsx([{"match_score": 7.5, "job_url": "https://example.com/1", "job_title": "=1+1"}])
+        cells = load_workbook(io.BytesIO(data)).active[2]
+        self.assertEqual(cells[0].value, 7.5)
+        self.assertEqual(cells[1].hyperlink.target, "https://example.com/1")
+        self.assertEqual(cells[2].data_type, "s")
 
 
 if __name__ == "__main__":

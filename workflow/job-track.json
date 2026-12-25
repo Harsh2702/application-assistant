@@ -319,7 +319,7 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "// Adds the zip of cover letters next to the spreadsheet.\nconst zip = $('Make Cover Letters').first().json.zip_base64;\nconst binary = { ...$input.first().binary };\nif (zip) {\n  binary.letters = await this.helpers.prepareBinaryData(Buffer.from(zip, 'base64'), 'cover_letters.zip', 'application/zip');\n}\nreturn [{ json: {}, binary }];"
+        "jsCode": "// Adds the zip of cover letters next to the spreadsheet.\nconst zip = $('Make Cover Letters').first().json.zip_base64;\nconst binary = { ...$input.first().binary };\nif (zip) {\n  binary.letters = await this.helpers.prepareBinaryData(Buffer.from(zip, 'base64'), 'cover_letters.zip', 'application/zip');\n}\n// Rebuild the sheet with clickable links; keep n8n's plain one if the scorer is down.\ntry {\n  const res = await this.helpers.httpRequest({\n    method: 'POST', url: 'http://host.docker.internal:8765/spreadsheet', json: true, timeout: 60000,\n    body: { rows: $('Add Letters to Jobs').all().map(i => i.json) },\n  });\n  binary.data = await this.helpers.prepareBinaryData(Buffer.from(res.xlsx_base64, 'base64'), 'Job_Search_Results.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');\n} catch (error) {\n  console.log('Plain spreadsheet kept: ' + error.message);\n}\nreturn [{ json: {}, binary }];"
       }
     },
     {

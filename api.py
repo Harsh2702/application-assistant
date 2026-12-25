@@ -1,8 +1,10 @@
 """Local API that n8n calls to score jobs. Start it with start-scorer.bat."""
+import base64
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from app import letter, llm, research, scoring
+from app import letter, llm, research, scoring, sheet
 
 app = FastAPI(title="CV scorer")
 
@@ -49,3 +51,12 @@ class LetterRequest(BaseModel):
 @app.post("/cover-letters")
 def cover_letters(request: LetterRequest):
     return letter.make_letters([job.model_dump() for job in request.jobs])
+
+
+class SheetRequest(BaseModel):
+    rows: list[dict]
+
+
+@app.post("/spreadsheet")
+def spreadsheet(request: SheetRequest):
+    return {"xlsx_base64": base64.b64encode(sheet.make_xlsx(request.rows)).decode()}

@@ -103,6 +103,7 @@ streamlit run streamlit_app.py
 | `GET /health` | Readiness, limit status and tokens used |
 | `POST /score` | Score one job description |
 | `POST /cover-letters` | Research, write and zip letters for a batch of jobs |
+| `POST /spreadsheet` | Excel file with clickable job links |
 
 The service has no authentication, so keep it bound to `127.0.0.1`.
 
